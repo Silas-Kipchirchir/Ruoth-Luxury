@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruoth Luxury | Handcrafted Excellence</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        :root {
+            --gold: #B8860B;
+            --bg: #F9F7F2;
+            --text: #1C1C1C;
+            --muted: #8E6D5D;
+            --glass: rgba(255, 255, 255, 0.9);
+            --shadow: 0 25px 60px rgba(0,0,0,0.1);
+            --serif: 'Playfair Display', serif;
+            --sans: 'Poppins', sans-serif;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+            --whatsapp: #25D366;
+            --footer-bg: #111111;
+            --instagram: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+            --card-bg: #ffffff;
+            --btn-bg: #1C1C1C;
+            --btn-text: #ffffff;
+        }
+
+        body.dark-mode {
+            --bg: #0F0E0D;
+            --text: #EDE6D8;
+            --muted: #BAA296;
+            --glass: rgba(15, 14, 13, 0.95);
+            --shadow: 0 30px 60px rgba(0,0,0,0.5);
+            --card-bg: #1A1917;
+            --footer-bg: #000000;
+            --btn-bg: #EDE6D8;
+            --btn-text: #0F0E0D;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: var(--sans); 
+            background: var(--bg); 
+            color: var(--text); 
+            overflow-x: hidden; 
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        /* --- HEADER --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 60px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: 0.6s var(--ease);
+        }
+
+        .header.scrolled {
+            padding: 15px 60px;
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .logo-container { display: flex; align-items: center; gap: 15px; }
+        .logo { width: 65px; height: 65px; border-radius: 50%; object-fit: cover; transition: 0.4s var(--ease); }
+        .header h1 { font-family: var(--serif); font-size: 1.4rem; color: #fff; transition: 0.5s; letter-spacing: 1px; }
+        .header.scrolled h1 { color: var(--gold); }
+
+        .nav { display: flex; gap: 30px; align-items: center; }
+        .nav a { 
+            text-decoration: none; font-size: 0.75rem; letter-spacing: 2px; 
+            color: #fff; transition: 0.4s; cursor: pointer; text-transform: uppercase;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .header.scrolled .nav a { color: var(--text); text-shadow: none; }
+        .nav a:hover { color: var(--gold) !important; }
+
+        .nav-call-btn {
+            border: 1px solid #fff;
+            padding: 8px 18px;
+            border-radius: 40px;
+        }
+        .header.scrolled .nav-call-btn { border-color: var(--gold); }
+
+        .menu-btn { display: none; font-size: 1.6rem; cursor: pointer; color: #fff; transition: 0.3s; }
+        .header.scrolled .menu-btn { color: var(--text); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600') center/cover;
+            padding: 0 20px;
+        }
+
+        .hero-box {
+            background: var(--glass);
+            padding: 60px 80px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+            max-width: 800px;
+            width: 100%;
+            transition: 0.5s;
+        }
+
+        .hero h2 { font-family: var(--serif); font-size: 3.5rem; margin-bottom: 15px; }
+        .hero p { text-transform: uppercase; letter-spacing: 5px; color: var(--muted); font-size: 0.8rem; margin-bottom: 10px; }
+
+        /* --- PRODUCTS --- */
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px; 
+            padding: 60px 8%; 
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+        .card { background: var(--card-bg); transition: 0.5s var(--ease); text-align: center; padding-bottom: 30px; border-radius: 4px; overflow: hidden; border: 1px solid rgba(184, 134, 11, 0.05); }
+        .card:hover { transform: translateY(-10px); box-shadow: var(--shadow); border-color: rgba(184, 134, 11, 0.2); }
+        .card img { width: 100%; height: 320px; object-fit: cover; transition: transform 0.5s var(--ease); }
+        .card:hover img { transform: scale(1.05); }
+        .card h3 { font-family: var(--serif); margin: 25px 0 5px; padding: 0 15px; color: var(--text); }
+        .card p { color: var(--gold); margin-bottom: 20px; font-weight: 500; }
+
+        .btn-add {
+            background: var(--btn-bg); color: var(--btn-text); padding: 14px 30px; border: none;
+            letter-spacing: 2px; font-size: 0.75rem; cursor: pointer; transition: 0.3s;
+            text-transform: uppercase; border-radius: 4px;
+        }
+
+        /* --- HERITAGE --- */
+        .heritage-wrapper { background: var(--bg); padding: 120px 0; overflow: hidden; transition: 0.5s; }
+        .heritage-container {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+        .heritage-image-stack { flex: 1; display: flex; justify-content: center; }
+        .main-heritage-img {
+            width: 100%;
+            max-width: 500px;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 4px;
+            box-shadow: 30px 30px 0px var(--card-bg);
+            transition: 0.5s;
+        }
+        .heritage-content { flex: 1; }
+        .heritage-content span { color: var(--gold); letter-spacing: 6px; font-weight: 500; font-size: 0.75rem; display: block; margin-bottom: 20px; }
+        .heritage-content h2 { font-family: var(--serif); font-size: 3.5rem; line-height: 1.1; margin-bottom: 35px; color: var(--text); }
+        .heritage-text-premium { font-size: 1.1rem; line-height: 2; color: var(--muted); border-left: 3px solid var(--gold); padding-left: 35px; }
+
+        /* --- FEATURES --- */
+        .features-section-dark { background: var(--footer-bg); padding: 120px 8%; color: #fff; }
+        .features-grid-premium { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .feature-card { background: rgba(255, 255, 255, 0.03); padding: 60px 45px; border: 1px solid rgba(184, 134, 11, 0.15); transition: 0.6s var(--ease); text-align: center; border-radius: 4px; }
+        .feature-card i { font-size: 3rem; margin-bottom: 30px; display: block; }
+        .feature-card h4 { font-family: var(--serif); font-size: 1.8rem; margin-bottom: 20px; color: var(--gold); }
+        .feature-card p { font-size: 1rem; line-height: 1.8; color: #bbb; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--footer-bg); color: #fff; padding: 100px 10% 40px; }
+        .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 80px; }
+        .footer-logo h2 { font-family: var(--serif); color: var(--gold); margin-bottom: 20px; }
+        .footer-logo p { color: #888; font-size: 0.9rem; line-height: 1.8; }
+        .footer-column h4 { color: var(--gold); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px; }
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 15px; }
+        .footer-column ul li a { color: #ccc; text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+        .footer-bottom { border-top: 1px solid #222; padding-top: 40px; display: flex; justify-content: space-between; font-size: 0.75rem; color: #555; }
+
+        /* --- CART --- */
+        #cart-sidebar {
+    position: fixed;
+    right: -420px;
+    top: 0;
+    width: 420px;
+    height: 100vh;
+    z-index: 2000;
+
+    /* ✨ Glass luxury background */
+    background: var(--card-bg);
+    backdrop-filter: blur(25px);
+
+    transition: 0.6s var(--ease);
+    padding: 30px;
+
+    box-shadow: -30px 0 80px rgba(0,0,0,0.15);
+    border-left: 1px solid rgba(184, 134, 11, 0.2);
+
+    display: flex;
+    flex-direction: column;
+
+    border-top-left-radius: 25px;
+    border-bottom-left-radius: 25px;
+
+    overflow: hidden;
+}
+        #cart-sidebar.active { right: 0; }
+        .cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+
+    font-family: var(--serif);
+
+    border-bottom: 1px solid rgba(184,134,11,0.3);
+}
+
+.cart-header h2 {
+    font-size: 1.6rem;
+    color: var(--text);
+    letter-spacing: 1px;
+}
+        .cart-items { flex-grow: 1; overflow-y: auto; }
+        .cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 18px;
+    padding: 15px;
+
+    background: var(--bg);
+    border: 1px solid rgba(184,134,11,0.1);
+    border-radius: 12px;
+
+    transition: 0.3s;
+    color: var(--text);
+}
+
+.cart-item:hover {
+    transform: translateX(-5px);
+    background: rgba(184,134,11,0.08);
+}
+        .checkout-actions {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+        .btn-wa, .btn-mpesa-checkout, .btn-insta {
+    padding: 16px;
+    border: none;
+    border-radius: 14px;
+
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+
+    font-size: 0.8rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    color: #fff;
+    text-decoration: none;
+
+    transition: 0.4s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.btn-wa:hover,
+.btn-mpesa-checkout:hover,
+.btn-insta:hover {
+    transform: translateY(-3px);
+}
+        .btn-wa { background: #25D366; }
+        .btn-mpesa-checkout { background: #14d714; }
+        .btn-insta { background: var(--instagram); }
+        #overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 1500; display: none; backdrop-filter: blur(8px); }
+
+        /* --- CATEGORY NAV --- */
+        .category-nav { padding: 60px 0 20px; text-align: center; }
+        .category-list { display: flex; justify-content: center; gap: 40px; max-width: 800px; margin: 0 auto; border-bottom: 1px solid rgba(0,0,0,0.05); padding-bottom: 15px; }
+        .cat-btn { background: none; border: none; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); cursor: pointer; transition: 0.3s; position: relative; padding-bottom: 10px; }
+        .cat-btn.active { color: var(--text); font-weight: 600; }
+        .cat-btn.active::after { content: ''; position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: var(--gold); }
+
+        /* --- MOBILE WHATSAPP --- */
+        .whatsapp-float {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #25D366, #1ebe5d);
+    color: #fff;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+    z-index: 5000;
+
+    text-decoration: none;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ICON */
+.whatsapp-float i {
+    position: relative;
+    z-index: 3;
+}
+
+/* ✨ OUTER PULSE RING */
+.whatsapp-float::before {
+  content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+
+    border: 2.5px solid rgba(37, 211, 102, 0.6);
+
+    animation: uniformPulse 2.4s infinite ease-out;
+}
+
+/* second ring delay only */
+.whatsapp-float::after {
+    animation-delay: 1.2s;
+}
+
+.whatsapp-float::after {
+  content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+
+    border: 2.5px solid rgba(37, 211, 102, 0.6);
+
+    animation: uniformPulse 2.4s infinite ease-out;
+}
+
+/* second ring delay only */
+.whatsapp-float::after {
+    animation-delay: 1.2s;
+}
+
+/* KEYFRAMES */
+@keyframes uniformPulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    70% {
+        transform: scale(1.9);
+        opacity: 0.1;
+    }
+    100% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
+
+/* HOVER LUXURY EFFECT */
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 20px 50px rgba(37, 211, 102, 0.6);
+}
+
+/* ✨ SECOND SOFTER GLOW LAYER */
+.whatsapp-float::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: rgba(37, 211, 102, 0.2);
+    z-index: 1;
+
+    animation: pulseRing 2.2s infinite ease-out;
+    animation-delay: 1.1s;
+}
+
+/* HOVER (subtle luxury lift) */
+.whatsapp-float:hover {
+    transform: scale(1.08);
+    box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5);
+}
+
+/* KEYFRAMES */
+@keyframes pulseRing {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+    70% {
+        transform: scale(1.8);
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+        /* ================= MOBILE RESPONSIVE FIXES ================= */
+        @media (max-width: 968px) {
+            .header { padding: 20px 30px; }
+            .header.scrolled { padding: 15px 30px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn { display: block; }
+            .nav {
+                position: fixed; top: 0; right: -100%; width: 80%; height: 100vh;
+                background: #fff; flex-direction: column; padding: 100px 40px;
+                transition: 0.5s var(--ease); box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+            }
+            .nav.active { right: 0; }
+            .nav a { color: var(--text); font-size: 1.1rem; text-shadow: none; }
+            .header.scrolled .nav a { color: var(--text); }
+            
+            .hero-box { padding: 40px 20px; }
+            .hero h2 { font-size: 2.2rem; }
+            
+            .heritage-container { flex-direction: column; text-align: center; gap: 40px; }
+            .main-heritage-img { height: auto; box-shadow: 15px 15px 0px var(--bg); }
+            .heritage-text-premium { border-left: none; padding-left: 0; }
+            .heritage-content h2 { font-size: 2.5rem; }
+
+            .category-list { gap: 20px; overflow-x: auto; padding: 0 20px 15px; justify-content: flex-start; }
+            .cat-btn { white-space: nowrap; font-size: 0.75rem; }
+
+            .footer-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+            
+            #cart-sidebar { width: 100%; right: -100%; }
+            .grid { padding: 40px 20px; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 25px; }
+        }
+
+        .close-menu { position: absolute; top: 25px; right: 25px; font-size: 1.5rem; cursor: pointer; color: var(--text); }
+        
+        .mpesa-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 3000; display: none; align-items: center; justify-content: center; }
+        .mpesa-box { background: white; padding: 40px; border-radius: 12px; width: 90%; max-width: 400px; text-align: center; }
+        .mpesa-box input { width: 100%; padding: 15px; margin: 20px 0; border: 1px solid #ddd; font-size: 1rem; border-radius: 8px; }
+
+
+
+        .cart-header i {
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--gold);
+    transition: 0.3s;
+}
+
+.cart-header i:hover {
+    transform: rotate(90deg);
+    color: #000;
+}
+
+
+.cart-total {
+    margin-top: 20px;
+    padding: 20px;
+
+    border-radius: 12px;
+    background: linear-gradient(135deg, #B8860B, #8b6508);
+
+    color: white;
+    font-weight: 600;
+    font-size: 1.4rem;
+
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(184,134,11,0.3);
+}
+
+.whatsapp-float {
+    text-decoration: none;   /* removes underline */
+}
+
+.whatsapp-float i {
+    line-height: 1;          /* prevents extra baseline spacing */
+}
+
+.whatsapp-float {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+        /* --- TRACKING --- */
+        .tracking-section { padding: 120px 8%; background: var(--bg); text-align: center; transition: 0.5s; }
+        .tracking-section h2 { font-family: var(--serif); font-size: 2.8rem; margin-bottom: 40px; }
+        .tracking-box { max-width: 600px; margin: 0 auto; background: var(--card-bg); padding: 40px; border-radius: 15px; box-shadow: var(--shadow); }
+        .tracking-input-group { display: flex; gap: 10px; margin-bottom: 30px; }
+        .tracking-input-group input { flex-grow: 1; padding: 15px; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px; font-family: var(--sans); background: var(--bg); color: var(--text); }
+        .btn-track { background: var(--btn-bg); color: var(--btn-text); border: none; padding: 0 25px; border-radius: 8px; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8rem; }
+        .btn-track:hover { background: var(--gold); color: white; }
+
+        .tracking-result { display: none; margin-top: 40px; text-align: left; }
+        .status-container { display: flex; justify-content: space-between; position: relative; margin-top: 60px; padding: 0 10px; }
+        .status-container::before { content: ''; position: absolute; top: 15px; left: 0; width: 100%; height: 2px; background: #eee; z-index: 1; }
+        .status-progress { position: absolute; top: 15px; left: 0; width: 0%; height: 2px; background: var(--gold); z-index: 2; transition: 1s ease; }
+        .status-step { position: relative; z-index: 3; text-align: center; width: 80px; }
+        .status-dot { width: 32px; height: 32px; background: #fff; border: 2px solid #eee; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: #ccc; transition: 0.5s; }
+        .status-step.active .status-dot { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 15px rgba(184, 134, 11, 0.3); }
+        .status-step.completed .status-dot { background: var(--gold); border-color: var(--gold); color: white; }
+        .status-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 500; }
+        .status-step.active .status-label { color: var(--text); font-weight: 600; }
+
+        @media (max-width: 600px) {
+            .tracking-input-group { flex-direction: column; }
+            .btn-track { padding: 15px; }
+            .status-container { flex-direction: column; gap: 30px; align-items: flex-start; padding-left: 40px; }
+            .status-container::before { left: 55px; top: 0; width: 2px; height: 100%; }
+            .status-progress { left: 55px; top: 0; width: 2px; height: 0%; }
+            .status-step { width: auto; display: flex; align-items: center; gap: 20px; }
+            .status-dot { margin: 0; }
+        }
+
+        /* --- INVOICE TEMPLATE (HIDDEN) --- */
+        #invoice-template { 
+            position: absolute; left: -9999px; top: -9999px; width: 800px; padding: 60px; background: white; color: #111; 
+            font-family: 'Poppins', sans-serif;
+        }
+        .inv-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #B8860B; padding-bottom: 30px; margin-bottom: 40px; }
+        .inv-logo-box h1 { font-family: 'Playfair Display', serif; color: #B8860B; font-size: 2.5rem; letter-spacing: 2px; }
+        .inv-details { line-height: 1.8; font-size: 0.9rem; }
+        .inv-table { width: 100%; border-collapse: collapse; margin-top: 40px; }
+        .inv-table th { text-align: left; background: #fdfdfd; padding: 15px; border-bottom: 1px solid #B8860B; font-size: 0.8rem; text-transform: uppercase; color: #B8860B; }
+        .inv-table td { padding: 15px; border-bottom: 1px solid #eee; font-size: 0.95rem; }
+        .inv-total { margin-top: 40px; text-align: right; font-size: 1.4rem; font-weight: 600; color: #B8860B; }
+        .inv-footer { margin-top: 80px; text-align: center; border-top: 1px solid #eee; padding-top: 30px; }
+        .inv-footer p { font-style: italic; color: #888; font-size: 0.85rem; }
+
+    </style>
+</head>
+<body>
+
+<div id="overlay" onclick="closeAll()"></div>
+
+<header class="header" id="header">
+    <div class="logo-container">
+        <img src="logo.png" class="logo" alt="Ruoth">
+        <h1>Ruoth Luxury</h1>
+    </div>
+    <nav class="nav" id="mainNav">
+        <span class="close-menu" onclick="toggleMenu()">&times;</span>
+        <a href="#" onclick="toggleMenu()">Home</a>
+        <a href="#products" onclick="toggleMenu()">Shop</a>
+        <a href="#track" onclick="toggleMenu()">Track Order</a>
+        <div class="theme-toggle" onclick="toggleDarkMode()" style="cursor: pointer; padding: 10px; font-size: 1.2rem; color: #fff;" id="theme-btn-container">
+            <i class="fas fa-moon" id="theme-icon"></i>
+        </div>
+        <a onclick="openCart()">Cart <span id="cart-count-nav">(0)</span></a>
+        <a href="tel:0719568205" class="nav-call-btn">Call Us</a>
+        <a href="admin.html" class="nav-call-btn" style="background: var(--gold); color: white; border-color: var(--gold);">Admin</a>
+    </nav>
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</header>
+
+<section class="hero">
+    <div class="hero-box">
+        <p>Heritage Handcrafted Leather</p>
+        <h2>Classic Heritage</h2>
+        <button class="btn-add" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">Discover More</button>
+    </div>
+</section>
+
+<section class="category-nav">
+    <div class="category-list">
+        <button class="cat-btn active" onclick="filterProducts('all', this)">All Collections</button>
+        <button class="cat-btn" onclick="filterProducts('wallets', this)">Wallets</button>
+        <button class="cat-btn" onclick="filterProducts('handbags', this)">Handbags</button>
+        <button class="cat-btn" onclick="filterProducts('accessories', this)">Accessories</button>
+    </div>
+</section>
+
+<div class="grid" id="products"></div>
+
+<section class="heritage-wrapper">
+    <div class="heritage-container">
+        <div class="heritage-image-stack">
+            <img src="craftman.png" class="main-heritage-img" alt="Master Craftsman">
+        </div>
+        <div class="heritage-content">
+            <span>THE ATELIER STORY</span>
+            <h2>Our Artisanal Heritage</h2>
+            <p class="heritage-text-premium">
+                Ruoth Luxury is built upon the foundation of ancestral Kenyan leather craft. Every piece in our collection is a testament to the patient hands of our master artisans, who transform raw, ethically sourced calfskin into timeless masterpieces of the atelier.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="features-section-dark">
+    <div class="features-grid-premium">
+        <div class="feature-card">
+            <i>🏺</i>
+            <h4>Fine Tanning</h4>
+            <p>Using a proprietary blend of natural oils to ensure every hide ages with a unique and royal character.</p>
+        </div>
+        <div class="feature-card">
+            <i>🧵</i>
+            <h4>Hand-Stitched</h4>
+            <p>Double-saddle stitching techniques ensuring structural integrity and a lifetime of use.</p>
+        </div>
+        <div class="feature-card">
+            <i>🏛️</i>
+            <h4>Limited Archive</h4>
+            <p>Every addition to our collection is a numbered, small-batch creation for the discerning collector.</p>
+        </div>
+    </div>
+</section>
+
+<section class="tracking-section" id="track">
+    <h2>Track Your Heritage</h2>
+    <div class="tracking-box">
+        <div class="tracking-input-group">
+            <input type="text" id="track-input" placeholder="Enter Order ID or Phone Number">
+            <button class="btn-track" onclick="trackOrder()">Track Now</button>
+        </div>
+        <p id="track-error" style="color: #cc0000; font-size: 0.85rem; display: none;">No order found with those details.</p>
+
+        <div class="tracking-result" id="tracking-result">
+            <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 20px;">
+                <div>
+                    <p style="font-size: 0.75rem; color: var(--muted); text-transform: uppercase;">Order ID</p>
+                    <strong id="res-id">RL-0000</strong>
+                </div>
+                <div style="text-align: right;">
+                    <p style="font-size: 0.75rem; color: var(--muted); text-transform: uppercase;">Estimated Status</p>
+                    <strong id="res-status" style="color: var(--gold);">Processing</strong>
+                </div>
+            </div>
+
+            <div class="status-container">
+                <div class="status-progress" id="status-progress"></div>
+                <div class="status-step" id="step-pending">
+                    <div class="status-dot"><i class="fas fa-clock"></i></div>
+                    <div class="status-label">Pending</div>
+                </div>
+                <div class="status-step" id="step-processing">
+                    <div class="status-dot"><i class="fas fa-box"></i></div>
+                    <div class="status-label">Processing</div>
+                </div>
+                <div class="status-step" id="step-delivered">
+                    <div class="status-dot"><i class="fas fa-truck"></i></div>
+                    <div class="status-label">Delivered</div>
+                </div>
+            </div>
+
+            <button class="btn-wa" id="btn-download-inv" style="margin-top: 40px; background: #111;" onclick="downloadInvoice()">
+                <i class="fas fa-file-pdf"></i> Download Digital Receipt
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- HIDDEN INVOICE ROOT -->
+<div id="invoice-template">
+    <div class="inv-header">
+        <div class="inv-logo-box">
+            <h1>Ruoth Luxury</h1>
+            <p style="letter-spacing: 5px; color: #8E6D5D; font-size: 0.7rem; text-transform: uppercase;">Handcrafted Heritage</p>
+        </div>
+        <div class="inv-details" style="text-align: right;">
+            <p><strong>INVOICE</strong></p>
+            <p id="inv-id">#RL-0000</p>
+            <p id="inv-date">January 01, 2026</p>
+        </div>
+    </div>
+    
+    <div style="display: flex; justify-content: space-between; margin-bottom: 40px;">
+        <div class="inv-details">
+            <p style="color: #B8860B; text-transform: uppercase; font-size: 0.75rem; font-weight: 600;">Customer Details</p>
+            <p id="inv-phone">+254 000 000 000</p>
+            <p>Nairobi, Kenya</p>
+        </div>
+        <div class="inv-details" style="text-align: right;">
+            <p style="color: #B8860B; text-transform: uppercase; font-size: 0.75rem; font-weight: 600;">Merchant Details</p>
+            <p>Ruoth Luxury Leather Craft</p>
+            <p>info@ruoth.com</p>
+        </div>
+    </div>
+
+    <table class="inv-table">
+        <thead>
+            <tr>
+                <th>Piece Description</th>
+                <th>Qty</th>
+                <th style="text-align: right;">Amount</th>
+            </tr>
+        </thead>
+        <tbody id="inv-items-list">
+            <!-- Items filled by JS -->
+        </tbody>
+    </table>
+
+    <div class="inv-total">
+        TOTAL AMOUNT: <span id="inv-total-val">KES 0</span>
+    </div>
+
+    <div class="inv-footer">
+        <p>"A testament to the patient hands of master artisans."</p>
+        <p style="margin-top: 10px; font-weight: 600; color: #B8860B;">Certificate of Authenticity Included</p>
+        <p style="margin-top: 5px; font-size: 0.7rem;">Handcrafted with Heritage in Kenya • © 2026 Ruoth Luxury</p>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-logo">
+            <h2>Ruoth Luxury</h2>
+            <p>Defining the standard of modern Kenyan leather craft for the discerning global collector.</p>
+        </div>
+        <div class="footer-column">
+            <h4>The Archive</h4>
+            <ul>
+                <li><a href="#">Full Collection</a></li>
+                <li><a href="#">Custom Commission</a></li>
+                <li><a href="#">The Heritage Story</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Inquiry</h4>
+            <ul>
+                <li><a href="#">Nairobi, Kenya</a></li>
+                <li><a href="tel:0725440406">0725440406</a></li>
+            </ul>
+        </div>
+        <div class="footer-column">
+            <h4>Connect</h4>
+            <ul>
+                <li><a href="https://www.instagram.com/ruoth_luxury" target="_blank">Instagram</a></li>
+                <li><a href="#">WhatsApp</a></li>
+                <li><a href="admin.html" style="opacity: 0.4; font-size: 0.7rem; margin-top: 20px; display: block;">Portal Access</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 Ruoth Luxury Leather Craft.</p>
+        <p>Crafted in Kenya.</p>
+    </div>
+</footer>
+
+<div id="cart-sidebar">
+    <div class="cart-header">
+        <h2>Your Bag</h2>
+        <i class="fas fa-times" style="cursor:pointer;" onclick="closeCart()"></i>
+    </div>
+    <div class="cart-items" id="cart-list"></div>
+    
+    <div id="cart-user-info" style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.03); border-radius: 12px;">
+        <label style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); display: block; margin-bottom: 8px;">Your Phone (For Tracking)</label>
+        <input type="text" id="cust-phone" placeholder="07XX XXX XXX" style="width: 100%; padding: 12px; border: 1px solid rgba(0,0,0,0.1); border-radius: 8px; font-family: var(--sans);">
+    </div>
+
+    <div class="cart-total" id="cart-total">Total: KES 0</div>
+
+        
+
+    <div class="checkout-actions">
+        <button class="btn-wa" onclick="checkoutWA()"><i class="fab fa-whatsapp"></i> WhatsApp Checkout</button>
+        <button class="btn-mpesa-checkout" onclick="toggleMpesa(true)">M-Pesa Checkout</button>
+        <a href="https://www.instagram.com/ruoth_luxury" target="_blank" class="btn-insta"><i class="fab fa-instagram"></i> Instagram DM</a>
+    </div>
+</div>
+
+<div class="mpesa-modal" id="mpesaModal">
+    <div class="mpesa-box">
+        <h3>M-Pesa Express</h3>
+        <input type="text" id="mpesaPhone" placeholder="07XX XXX XXX">
+        <button class="btn-mpesa-checkout" style="width: 100%" onclick="processMpesa()">Pay Now</button>
+        <p style="margin-top: 15px; cursor: pointer; color: var(--muted)" onclick="toggleMpesa(false)">Cancel</p>
+    </div>
+</div>
+
+<a href="https://wa.me/254719568205" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+    const defaultProducts = [
+        { id: 1, name: "Signature Billfold", price: 2500, category: "wallets", img: "https://images.unsplash.com/photo-1627123424574-724758594e93" },
+        { id: 2, name: "Slim Card Sleeve", price: 1500, category: "wallets", img: "https://images.unsplash.com/photo-1559251643-c909e7445778?auto=format&fit=crop&w=800" },
+        { id: 3, name: "The Royal Clutch", price: 4200, category: "wallets", img: "https://images.unsplash.com/photo-1594223503110-38890259f81f?auto=format&fit=crop&w=800" },
+        { id: 4, name: "Atelier Tote", price: 6500, category: "handbags", img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7" },
+        { id: 5, name: "Heritage Duffle", price: 8200, category: "handbags", img: "https://images.unsplash.com/photo-1544816155-12df9643f363" },
+        { id: 6, name: "Executive Briefcase", price: 12500, category: "handbags", img: "https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=800" },
+        { id: 7, name: "Classic Leather Belt", price: 2800, category: "accessories", img: "https://images.unsplash.com/photo-1624222247344-550fb8ec5521?auto=format&fit=crop&w=800" },
+        { id: 8, name: "Artisanal Key Ring", price: 950, category: "accessories", img: "https://images.unsplash.com/photo-1594913366249-184203ef3e1d?auto=format&fit=crop&w=800" },
+        { id: 9, name: "Luxury Watch Roll", price: 5500, category: "accessories", img: "https://images.unsplash.com/photo-1585123334904-845d60e97b29?auto=format&fit=crop&w=800" }
+    ];
+
+    // Initialize or load products
+    let products = JSON.parse(localStorage.getItem('ruoth_products'));
+    if (!products || products.length === 0) {
+        products = defaultProducts;
+        localStorage.setItem('ruoth_products', JSON.stringify(products));
+    }
+
+    let cart = [];
+
+    function renderProducts(items = products) {
+        const grid = document.getElementById('products');
+        grid.innerHTML = items.map(p => `
+            <div class="card">
+                <img src="${p.img}">
+                <h3>${p.name}</h3>
+                <p>KES ${p.price.toLocaleString()}</p>
+                <button class="btn-add" onclick="addToCart(${p.id})">Add to Collection</button>
+            </div>
+        `).join('');
+    }
+
+    function filterProducts(category, element) {
+        document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+        element.classList.add('active');
+        const grid = document.getElementById('products');
+        grid.style.opacity = '0';
+        setTimeout(() => {
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+            renderProducts(filtered);
+            grid.style.opacity = '1';
+        }, 300);
+    }
+
+    function addToCart(id) {
+    const item = products.find(p => p.id === id);
+
+    let existing = cart.find(c => c.id === id);
+
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        cart.push({ ...item, qty: 1 });
+    }
+
+    updateCartUI();
+
+    const btn = event.target;
+    btn.innerText = "Added!";
+    setTimeout(() => btn.innerText = "Add to Collection", 800);
+}
+
+    function updateCartUI() {
+        const list = document.getElementById('cart-list');
+        const countNav = document.getElementById('cart-count-nav');
+        const totalEl = document.getElementById('cart-total');
+        countNav.innerText = `(${cart.length})`;
+      list.innerHTML = cart.map((item, index) => `
+    <div class="cart-item">
+        <div>
+            <strong>${item.name}</strong><br>
+
+            <small>
+                KES ${item.price.toLocaleString()} × ${item.qty}
+                = <b>KES ${(item.price * item.qty).toLocaleString()}</b>
+            </small>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+            <button onclick="decreaseQty(${index})" style="padding:3px 8px;">-</button>
+            <span>${item.qty}</span>
+            <button onclick="increaseQty(${index})" style="padding:3px 8px;">+</button>
+            <i class="fas fa-trash-alt" onclick="removeItem(${index})" style="margin-left:10px; color:#cc0000; cursor:pointer;"></i>
+        </div>
+    </div>
+`).join('');
+        const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        totalEl.innerText = `Total: KES ${total.toLocaleString()}`;
+    }
+
+    function removeItem(index) { cart.splice(index, 1); updateCartUI(); }
+    
+    function openCart() {
+        document.getElementById('cart-sidebar').classList.add('active');
+        document.getElementById('overlay').style.display = 'block';
+        if(window.innerWidth <= 768) toggleMenu(); // Close mobile menu if open
+    }
+
+    function closeCart() {
+        document.getElementById('cart-sidebar').classList.remove('active');
+        document.getElementById('overlay').style.display = 'none';
+    }
+
+    function closeAll() { closeCart(); if(window.innerWidth <= 768) document.getElementById('mainNav').classList.remove('active'); }
+
+    function toggleMenu() { document.getElementById('mainNav').classList.toggle('active'); }
+
+    function toggleMpesa(show) { document.getElementById('mpesaModal').style.display = show ? 'flex' : 'none'; }
+    function processMpesa() { alert("STK Push sent!"); toggleMpesa(false); }
+
+    function checkoutWA() {
+        const phone = document.getElementById('cust-phone').value.trim();
+        if (!phone) {
+            alert("Please enter your phone number to track your order.");
+            return;
+        }
+        if (cart.length === 0) {
+            alert("Your bag is empty.");
+            return;
+        }
+
+        const orderId = 'RL-' + Math.floor(1000 + Math.random() * 9000);
+        const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+        const newOrder = {
+            id: orderId,
+            phone: phone,
+            items: [...cart],
+            total: total,
+            status: 'Pending',
+            date: new Date().toISOString()
+        };
+
+        const orders = JSON.parse(localStorage.getItem('ruoth_orders')) || [];
+        orders.push(newOrder);
+        localStorage.setItem('ruoth_orders', JSON.stringify(orders));
+
+        let msg = `🛍️ *New Order: ${orderId}*\n`;
+        msg += `📱 Customer: ${phone}\n\n`;
+        msg += `*Items:*\n`;
+        cart.forEach((item, i) => {
+            msg += `${i + 1}. ${item.name} (x${item.qty}) - KES ${(item.price * item.qty).toLocaleString()}\n`;
+        });
+        msg += `\n━━━━━━━━━━━━━━\n`;
+        msg += `*TOTAL: KES ${total.toLocaleString()}*\n`;
+        msg += `━━━━━━━━━━━━━━\n\n`;
+        msg += `Track at: Ruoth Luxury Portal\n`;
+        msg += `Order ID: ${orderId}`;
+
+        window.open(`https://wa.me/254719568205?text=${encodeURIComponent(msg)}`);
+        
+        // Auto-Clear Bag to avoid confusion
+        cart = []; 
+        updateCartUI(); 
+        closeCart();
+    }
+
+    window.addEventListener("scroll", () => {
+        document.getElementById("header").classList.toggle("scrolled", window.scrollY > 50);
+    });
+
+    window.addEventListener('storage', (e) => {
+        if (e.key === 'ruoth_products') {
+            products = JSON.parse(e.newValue) || defaultProducts;
+            renderProducts();
+        }
+    });
+
+    let currentTrackingOrder = null;
+
+    function trackOrder() {
+        const input = document.getElementById('track-input').value.trim();
+        const error = document.getElementById('track-error');
+        const result = document.getElementById('tracking-result');
+        if (!input) return;
+
+        const orders = JSON.parse(localStorage.getItem('ruoth_orders')) || [];
+        const order = orders.find(o => o.id === input || o.phone === input);
+
+        if (order) {
+            currentTrackingOrder = order;
+            error.style.display = 'none';
+            result.style.display = 'block';
+            document.getElementById('res-id').innerText = order.id;
+            document.getElementById('res-status').innerText = order.status;
+
+            const progress = document.getElementById('status-progress');
+            const steps = ['Pending', 'Processing', 'Delivered'];
+            const currentIdx = steps.indexOf(order.status);
+            
+            document.querySelectorAll('.status-step').forEach((s, i) => {
+                s.classList.remove('active', 'completed');
+                if (i < currentIdx) s.classList.add('completed');
+                if (i === currentIdx) s.classList.add('active');
+            });
+
+            const percent = (currentIdx / (steps.length - 1) * 100) + '%';
+            if (window.innerWidth > 600) {
+                progress.style.width = percent;
+                progress.style.height = '2px';
+            } else {
+                progress.style.height = percent;
+                progress.style.width = '2px';
+            }
+        } else {
+            error.style.display = 'block';
+            result.style.display = 'none';
+            currentTrackingOrder = null;
+        }
+    }
+
+    function downloadInvoice() {
+        if (!currentTrackingOrder) return;
+
+        const order = currentTrackingOrder;
+        
+        // Populate Invoice Template
+        document.getElementById('inv-id').innerText = `#${order.id}`;
+        document.getElementById('inv-date').innerText = new Date(order.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        document.getElementById('inv-phone').innerText = order.phone;
+        document.getElementById('inv-total-val').innerText = `KES ${order.total.toLocaleString()}`;
+
+        const list = document.getElementById('inv-items-list');
+        list.innerHTML = order.items.map(item => `
+            <tr>
+                <td>${item.name}</td>
+                <td>${item.qty}</td>
+                <td style="text-align: right;">KES ${(item.price * item.qty).toLocaleString()}</td>
+            </tr>
+        `).join('');
+
+        // PDF Options
+        const element = document.getElementById('invoice-template');
+        const opt = {
+            margin: 0,
+            filename: `Ruoth_Luxury_Receipt_${order.id}.pdf`,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+        };
+
+        // Generate
+        html2pdf().set(opt).from(element).save();
+    }
+
+    renderProducts();
+
+
+function increaseQty(index) {
+    cart[index].qty += 1;
+    updateCartUI();
+}
+
+function decreaseQty(index) {
+    cart[index].qty -= 1;
+
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCartUI();
+}
+
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.from(".hero-box", {
+    opacity: 0,
+    y: 60,
+    duration: 1.5,
+    ease: "power4.out"
+});
+
+gsap.from(".hero h2", {
+    opacity: 0,
+    y: 40,
+    delay: 0.3,
+    duration: 1.2,
+    ease: "power3.out"
+});
+
+gsap.from(".hero p", {
+    opacity: 0,
+    y: 20,
+    delay: 0.5,
+    duration: 1
+});
+
+gsap.from(".card", {
+    scrollTrigger: {
+        trigger: ".grid",
+        start: "top 80%"
+    },
+    opacity: 0,
+    y: 50,
+    scale: 0.95,
+    duration: 1,
+    stagger: 0.15,
+    ease: "power3.out"
+});
+
+    // Heritage Section Cinematic Parallax
+    gsap.to(".main-heritage-img", {
+        scrollTrigger: {
+            trigger: ".heritage-wrapper",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1.5
+        },
+        y: 80,
+        ease: "none"
+    });
+
+    gsap.from(".heritage-content > *", {
+        scrollTrigger: {
+            trigger: ".heritage-content",
+            start: "top 80%"
+        },
+        opacity: 0,
+        y: 40,
+        duration: 1.5,
+        stagger: 0.3,
+        ease: "power4.out"
+    });
+
+gsap.from(".feature-card", {
+    scrollTrigger: {
+        trigger: ".features-section-dark",
+        start: "top 80%"
+    },
+    opacity: 0,
+    y: 60,
+    duration: 1,
+    stagger: 0.2,
+    ease: "power4.out"
+});
+
+    // Header scroll background handled by CSS .scrolled class via window listener
+    function toggleDarkMode() {
+        const body = document.body;
+        const isDark = body.classList.toggle('dark-mode');
+        const icon = document.getElementById('theme-icon');
+        
+        icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+        localStorage.setItem('ruoth_theme', isDark ? 'dark' : 'light');
+    }
+
+    // Initial Theme Check
+    if (localStorage.getItem('ruoth_theme') === 'dark') {
+        document.body.classList.add('dark-mode');
+        const icon = document.getElementById('theme-icon');
+        if(icon) icon.className = 'fas fa-sun';
+    }
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+</body>
+</html>

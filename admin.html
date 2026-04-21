@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruoth Luxury | Admin Portal</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #B8860B;
+            --bg: #FDFBF8;
+            --text: #1C1C1C;
+            --muted: #8E6D5D;
+            --shadow: 0 10px 40px rgba(0,0,0,0.05);
+            --serif: 'Playfair Display', serif;
+            --sans: 'Poppins', sans-serif;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--sans); background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.6; }
+
+        /* --- LOGIN PAGE --- */
+        #login-page {
+            height: 100vh; display: flex; align-items: center; justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1600') center/cover;
+        }
+        .login-card { background: white; padding: 50px; border-radius: 12px; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.3); }
+        .login-card h2 { font-family: var(--serif); font-size: 2.2rem; margin-bottom: 30px; }
+        input, select { width: 100%; padding: 14px; border: 1px solid #eee; border-radius: 8px; margin-top: 8px; font-family: var(--sans); outline: none; transition: 0.3s; font-size: 0.95rem; }
+        input:focus { border-color: var(--gold); }
+        .btn-primary { width: 100%; padding: 16px; background: var(--text); color: white; border: none; border-radius: 8px; cursor: pointer; text-transform: uppercase; letter-spacing: 2px; margin-top: 20px; transition: 0.3s; font-weight: 600; }
+        .btn-primary:hover { background: var(--gold); }
+
+        /* --- DASHBOARD --- */
+        #dashboard { display: none; padding: 60px 8%; max-width: 1500px; margin: 0 auto; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 2px solid #f4f4f4; padding-bottom: 25px; }
+        .admin-header h1 { font-family: var(--serif); font-size: 2.4rem; color: var(--text); }
+        .btn-logout { background: none; border: 1px solid #ddd; color: var(--muted); padding: 10px 25px; border-radius: 30px; cursor: pointer; font-size: 0.8rem; letter-spacing: 1px; transition: 0.3s; }
+        .btn-logout:hover { border-color: var(--gold); color: var(--gold); }
+
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 50px; }
+        .stat-card { background: white; padding: 35px; border-radius: 12px; box-shadow: var(--shadow); border-bottom: 4px solid var(--gold); cursor: pointer; transition: 0.3s var(--ease); }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-card p { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); letter-spacing: 2px; margin-bottom: 10px; font-weight: 600; }
+        .stat-card h2 { font-family: var(--serif); font-size: 2.4rem; color: var(--text); }
+
+        .grid-layout { display: grid; grid-template-columns: 400px 1fr; gap: 50px; align-items: start; }
+
+        /* SECTIONS */
+        .form-section { background: white; padding: 40px; border-radius: 12px; box-shadow: var(--shadow); border: 1px solid #f9f9f9; position: sticky; top: 40px; }
+        .form-section h3 { font-family: var(--serif); margin-bottom: 25px; font-size: 1.6rem; color: var(--gold); }
+        
+        .upload-area { border: 2px dashed #eee; padding: 30px; text-align: center; border-radius: 12px; cursor: pointer; margin-bottom: 25px; transition: 0.3s; }
+        .upload-area:hover { border-color: var(--gold); background: #fafafa; }
+        .upload-area i { font-size: 2rem; color: #ddd; display: block; margin-bottom: 10px; }
+        #img-preview { width: 100%; border-radius: 10px; margin-bottom: 20px; box-shadow: var(--shadow); display: none; }
+
+        .inventory-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+        .inventory-table th { padding: 20px; text-align: left; background: #fafafa; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); border-bottom: 1px solid #eee; }
+        .inventory-table td { padding: 20px; border-bottom: 1px solid #eee; vertical-align: middle; }
+        .product-img-small { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .btn-delete { color: #cc0000; background: none; border: none; cursor: pointer; font-size: 1.1rem; transition: 0.3s; }
+        .btn-delete:hover { transform: scale(1.1); }
+
+        #btn-cancel { 
+            background: none; border: 1px solid var(--muted); color: var(--muted); 
+            width: 100%; margin-top: 15px; padding: 14px; border-radius: 8px; 
+            cursor: pointer; display: none; font-size: 0.8rem; text-transform: uppercase;
+            letter-spacing: 2px; transition: 0.3s; font-weight: 500;
+        }
+        #btn-cancel:hover { border-color: var(--text); color: var(--text); background: #fafafa; }
+
+        .orders-section { margin-top: 60px; grid-column: span 2; }
+        .order-card { background: white; padding: 35px; border-radius: 16px; margin-bottom: 30px; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; border: 1px solid #fcfcfc; transition: 0.3s; }
+        .order-card:hover { border-color: var(--gold); }
+        .order-info h4 { font-family: var(--serif); font-size: 1.4rem; color: var(--text); margin-bottom: 10px; }
+        
+        .status-badge { display: inline-block; padding: 6px 16px; border-radius: 30px; font-size: 0.7rem; text-transform: uppercase; font-weight: 700; margin-bottom: 15px; letter-spacing: 1px; }
+        .status-badge.pending { background: #fff8e1; color: #b8860b; }
+        .status-badge.processing { background: #e3f2fd; color: #1976d2; }
+        .status-badge.delivered { background: #e8f5e9; color: #2e7d32; }
+
+        .status-select { padding: 12px 20px; border-radius: 30px; border: 1px solid #eee; background: #fff; font-size: 0.85rem; cursor: pointer; outline: none; transition: 0.3s; }
+        .status-select:focus { border-color: var(--gold); }
+
+        .toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%); background: var(--text); color: white; padding: 15px 40px; border-radius: 40px; font-size: 0.9rem; opacity: 0; transition: 0.5s var(--ease); z-index: 10000; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+
+        @media (max-width: 968px) {
+            .grid-layout, .stats-row { grid-template-columns: 1fr; }
+            .orders-section { grid-column: span 1; }
+            .order-card { flex-direction: column; align-items: flex-start; gap: 20px; }
+            #dashboard { padding: 30px 5%; }
+            .form-section { position: relative; top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <section id="login-page">
+        <div class="login-card">
+            <h2>Portal Login</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" placeholder="admin@ruoth.com" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="password" value="luxury2026" required>
+                </div>
+                <button type="submit" class="btn-primary">Enter Dashboard</button>
+            </form>
+            <p id="login-error" style="color: #cc0000; font-size: 0.8rem; margin-top: 15px; display: none;">Invalid credentials. Please try again.</p>
+        </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+        <header class="admin-header">
+            <div>
+                <h1>Management Console</h1>
+                <p style="color: var(--muted); font-size: 0.85rem;">Ruoth Luxury Inventory Control</p>
+            </div>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </header>
+
+        <div class="stats-row">
+            <div class="stat-card" onclick="toggleOrderFilter('revenue')">
+                <p>Total Revenue</p>
+                <h2 id="stat-revenue">KES 0</h2>
+            </div>
+            <div class="stat-card" id="active-orders-card" onclick="toggleOrderFilter('active')">
+                <p>Active Orders</p>
+                <h2 id="stat-orders">0</h2>
+            </div>
+            <div class="stat-card" onclick="toggleOrderFilter('all')">
+                <p>Legacy Collection</p>
+                <h2 id="stat-inventory">0</h2>
+            </div>
+        </div>
+
+        <div class="grid-layout">
+            <!-- PRODUCT FORM -->
+            <div class="form-section">
+                <h3 id="form-title">Add New Piece</h3>
+                <form id="product-form">
+                    <div class="upload-area" onclick="document.getElementById('product-img').click()">
+                        <img id="img-preview">
+                        <div id="upload-placeholder">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Select Product Image</p>
+                        </div>
+                        <input type="file" id="product-img" hidden accept="image/*" onchange="previewImage(this)">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Piece Name</label>
+                        <input type="text" id="p-name" placeholder="e.g. Signature Billfold" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Price (KES)</label>
+                        <input type="number" id="p-price" placeholder="2500" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Collection Category</label>
+                        <select id="p-category" required>
+                            <option value="wallets">Wallets</option>
+                            <option value="handbags">Handbags</option>
+                            <option value="accessories">Accessories</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="btn-submit">Add Item</button>
+                    <button type="button" id="btn-cancel" onclick="cancelEdit()">Cancel Edit</button>
+                </form>
+            </div>
+
+            <!-- PRODUCT LIST -->
+            <div class="inventory-section">
+                <h3>Current Archive</h3>
+                <table class="inventory-table">
+                    <thead>
+                        <tr>
+                            <th>Piece</th>
+                            <th>Details</th>
+                            <th>Collection</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-list">
+                        <!-- Items injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ORDERS SECTION -->
+        <div class="orders-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h3 style="font-family: var(--serif); font-size: 1.8rem; color: var(--text);">Inbound Orders</h3>
+                <span id="filter-indicator" style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); display: none; background: rgba(184, 134, 11, 0.1); padding: 5px 15px; border-radius: 20px;">Showing Active Only</span>
+            </div>
+            <div id="orders-list">
+                <!-- Orders injected here -->
+            </div>
+        </div>
+    </section>
+
+    <div id="toast" class="toast">Action Successful</div>
+
+    <script>
+        // AUTH LOGIC
+        const loginForm = document.getElementById('login-form');
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('password').value;
+
+            if (email === 'admin@ruoth.com' && pass === 'luxury2026') {
+                sessionStorage.setItem('isAdmin', 'true');
+                showDashboard();
+            } else {
+                document.getElementById('login-error').style.display = 'block';
+            }
+        });
+
+        function showDashboard() {
+            document.getElementById('login-page').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            loadInventory();
+        }
+
+        function logout() {
+            sessionStorage.removeItem('isAdmin');
+            location.reload();
+        }
+
+        // Check session on load handled at the bottom
+
+        // IMAGE PREVIEW & CONVERSION
+        let selectedBase64 = "";
+        function previewImage(input) {
+            const file = input.files[0];
+            if (file) {
+                // Check file size (limit to 2MB for browser storage performance)
+                if (file.size > 2 * 1024 * 1024) {
+                    alert("Image too large. Please select a photo under 2MB.");
+                    input.value = "";
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        // Resizing to max 800px to save localStorage space
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+                        const maxW = 800;
+                        const scale = Math.min(1, maxW / img.width);
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        
+                        selectedBase64 = canvas.toDataURL('image/jpeg', 0.7); // Compress
+                        document.getElementById('img-preview').src = selectedBase64;
+                        document.getElementById('img-preview').style.display = 'block';
+                        document.getElementById('upload-placeholder').style.display = 'none';
+                    }
+                    img.src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // INVENTORY LOGIC
+        let editingId = null;
+
+        const productForm = document.getElementById('product-form');
+        productForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            if (!selectedBase64) {
+                alert("Please select and wait for the image to load first.");
+                return;
+            }
+
+            const btn = document.getElementById('btn-submit');
+            const originalText = btn.innerText;
+            btn.innerText = editingId ? "Updating..." : "Adding...";
+            btn.style.opacity = "0.7";
+            btn.disabled = true;
+
+            try {
+                let products = JSON.parse(localStorage.getItem('ruoth_products')) || [];
+
+                if (editingId) {
+                    // UPDATE MODE
+                    const index = products.findIndex(p => p.id === editingId);
+                    if (index !== -1) {
+                        products[index] = {
+                            id: editingId,
+                            name: document.getElementById('p-name').value,
+                            price: parseInt(document.getElementById('p-price').value),
+                            category: document.getElementById('p-category').value,
+                            img: selectedBase64
+                        };
+                    }
+                } else {
+                    // ADD MODE
+                    const newProduct = {
+                        id: Date.now() + Math.floor(Math.random() * 1000),
+                        name: document.getElementById('p-name').value,
+                        price: parseInt(document.getElementById('p-price').value),
+                        category: document.getElementById('p-category').value,
+                        img: selectedBase64
+                    };
+                    products.push(newProduct);
+                }
+
+                localStorage.setItem('ruoth_products', JSON.stringify(products));
+
+                setTimeout(() => {
+                    showToast(editingId ? "Item Updated Successfully" : "Item Added Successfully");
+                    cancelEdit(); // Reset form and state
+                    loadInventory();
+                }, 600);
+
+            } catch (err) {
+                console.error(err);
+                alert("Operation failed. Try a smaller image or check browser storage.");
+                btn.innerText = editingId ? "Update Item" : "Add Item";
+                btn.style.opacity = "1";
+                btn.disabled = false;
+            }
+        });
+
+        function loadInventory() {
+            const products = JSON.parse(localStorage.getItem('ruoth_products')) || [];
+            const list = document.getElementById('inventory-list');
+            list.innerHTML = products.map(p => `
+                <tr>
+                    <td><img src="${p.img}" class="product-img-small"></td>
+                    <td>
+                        <strong>${p.name}</strong><br>
+                        <small style="color: var(--gold)">KES ${p.price.toLocaleString()}</small>
+                    </td>
+                    <td style="text-transform: capitalize;">${p.category}</td>
+                    <td>
+                        <div style="display: flex; gap: 15px;">
+                            <button class="btn-delete" style="color: var(--gold);" onclick="editProduct(${p.id})"><i class="fas fa-edit"></i></button>
+                            <button class="btn-delete" onclick="deleteProduct(${p.id})"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+            updateStats(); // Ensure stats like 'Legacy Collection' update immediately
+        }
+
+        function editProduct(id) {
+            const products = JSON.parse(localStorage.getItem('ruoth_products')) || [];
+            const product = products.find(p => p.id === id);
+            
+            if (product) {
+                editingId = id;
+                document.getElementById('p-name').value = product.name;
+                document.getElementById('p-price').value = product.price;
+                document.getElementById('p-category').value = product.category;
+                
+                selectedBase64 = product.img;
+                document.getElementById('img-preview').src = selectedBase64;
+                document.getElementById('img-preview').style.display = 'block';
+                document.getElementById('upload-placeholder').style.display = 'none';
+
+                document.getElementById('form-title').innerText = "Edit Piece";
+                document.getElementById('btn-submit').innerText = "Update Item";
+                document.getElementById('btn-cancel').style.display = "block";
+                
+                // Scroll to form on mobile
+                document.querySelector('.form-section').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function cancelEdit() {
+            editingId = null;
+            productForm.reset();
+            document.getElementById('img-preview').style.display = 'none';
+            document.getElementById('upload-placeholder').style.display = 'block';
+            selectedBase64 = "";
+            
+            document.getElementById('form-title').innerText = "Add New Piece";
+            document.getElementById('btn-submit').innerText = "Add Item";
+            document.getElementById('btn-submit').style.opacity = "1";
+            document.getElementById('btn-submit').disabled = false;
+            document.getElementById('btn-cancel').style.display = "none";
+        }
+
+        // ORDERS MANAGEMENT
+        let currentOrderFilter = 'all';
+
+        function toggleOrderFilter(filter) {
+            if (currentOrderFilter === filter && filter === 'active') {
+                currentOrderFilter = 'all';
+            } else {
+                currentOrderFilter = filter;
+            }
+            loadOrders();
+        }
+
+        function loadOrders() {
+            let orders = JSON.parse(localStorage.getItem('ruoth_orders')) || [];
+            const list = document.getElementById('orders-list');
+            const indicator = document.getElementById('filter-indicator');
+            
+            updateStats(); 
+
+            if (currentOrderFilter === 'active') {
+                orders = orders.filter(o => o.status === 'Pending' || o.status === 'Processing');
+                indicator.style.display = 'inline-block';
+                document.getElementById('active-orders-card').style.background = 'rgba(184, 134, 11, 0.05)';
+            } else {
+                indicator.style.display = 'none';
+                document.getElementById('active-orders-card').style.background = 'white';
+            }
+
+            if (orders.length === 0) {
+                list.innerHTML = `
+                    <div style="text-align: center; padding: 60px; background: white; border-radius: 12px; border: 1px dashed #ddd;">
+                        <i class="fas fa-box-open" style="font-size: 3rem; color: #eee; margin-bottom: 20px; display: block;"></i>
+                        <p style="color: var(--muted); margin-bottom: 20px;">No inbound orders received yet.</p>
+                        <button class="btn-logout" style="border-color: var(--gold); color: var(--gold);" onclick="createTestOrder()">Create Test Order</button>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = [...orders].reverse().map(o => {
+                const status = (o.status || 'Pending');
+                const items = Array.isArray(o.items) ? o.items : [];
+                return `
+                    <div class="order-card">
+                        <div class="order-info">
+                            <span class="status-badge ${status.toLowerCase()}">${status}</span>
+                            <h4>Order ID: ${o.id || 'N/A'}</h4>
+                            <p style="font-size: 0.85rem; color: var(--muted); margin: 5px 0;">Customer: <strong>${o.phone || 'Unknown'}</strong></p>
+                            <p style="font-size: 0.9rem; color: #444;">Items: ${items.map(i => `${i.name || 'Unknown'} (x${i.qty || 1})`).join(', ')}</p>
+                            <p style="font-weight: 600; margin-top: 10px; color: var(--gold);">TOTAL: KES ${(o.total || 0).toLocaleString()}</p>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <button class="btn-delete" style="color: #25D366; font-size: 1.5rem;" onclick="notifyCustomer('${o.id}')"><i class="fab fa-whatsapp"></i></button>
+                            <select class="status-select" onchange="updateOrderStatus('${o.id}', this.value)">
+                                <option value="Pending" ${status === 'Pending' ? 'selected' : ''}>Change Status</option>
+                                <option value="Pending" ${status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                <option value="Processing" ${status === 'Processing' ? 'selected' : ''}>Processing</option>
+                                <option value="Delivered" ${status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                            </select>
+                            <button class="btn-delete" onclick="deleteOrder('${o.id}')"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function createTestOrder() {
+            const testOrder = {
+                id: 'TEST-' + Math.floor(1000 + Math.random() * 9000),
+                phone: '0700 000 000',
+                items: [{ name: 'Test Heritage Piece', qty: 1, price: 5000 }],
+                total: 5000,
+                status: 'Pending',
+                date: new Date().toISOString()
+            };
+            const orders = JSON.parse(localStorage.getItem('ruoth_orders')) || [];
+            orders.push(testOrder);
+            localStorage.setItem('ruoth_orders', JSON.stringify(orders));
+            showToast("Test Order Created!");
+            loadOrders();
+        }
+
+        function notifyCustomer(id) {
+            const orders = JSON.parse(localStorage.getItem('ruoth_orders')) || [];
+            const o = orders.find(ord => ord.id === id);
+            if (!o) return;
+
+            let phone = o.phone.replace(/\s+/g, '');
+            // Simple Kenya formatting: if starts with 07..., change to 2547...
+            if (phone.startsWith('0')) phone = '254' + phone.substring(1);
+            if (!phone.startsWith('254') && !phone.startsWith('+')) phone = '254' + phone;
+
+            let msg = `🛍️ *Ruoth Luxury: Heritage Status Update*\n\n`;
+            msg += `Hello! Regarding your Order *${o.id}*, your handcrafted items are currently: *${o.status.toUpperCase()}*.\n\n`;
+            
+            if (o.status === 'Pending') {
+                msg += `We have received your order request. Our team is currently verifying the details and will begin the crafting process shortly. ⏳\n\n`;
+            } else if (o.status === 'Processing') {
+                msg += `Our master artisans are currently hand-crafting your piece with the utmost care and precision. Quality takes time, and we are ensuring yours is perfect. ✨\n\n`;
+            } else if (o.status === 'Delivered') {
+                msg += `Your heritage piece has successfully completed its journey and has been delivered! We hope it serves you for a lifetime. 🏛️\n\n`;
+            }
+            
+            msg += `Track live updates here: Ruoth Luxury Official Site`;
+            
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`);
+        }
+
+        function updateStats() {
+            const orders = JSON.parse(localStorage.getItem('ruoth_orders')) || [];
+            const products = JSON.parse(localStorage.getItem('ruoth_products')) || [];
+
+            const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
+            const activeOrders = orders.filter(o => o.status === 'Pending' || o.status === 'Processing').length;
+
+            document.getElementById('stat-revenue').innerText = `KES ${totalRevenue.toLocaleString()}`;
+            document.getElementById('stat-orders').innerText = activeOrders;
+            document.getElementById('stat-inventory').innerText = products.length;
+        }
+
+        function updateOrderStatus(id, newStatus) {
+            let orders = JSON.parse(localStorage.getItem('ruoth_orders')) || [];
+            const index = orders.findIndex(o => o.id === id);
+            if (index !== -1) {
+                orders[index].status = newStatus;
+                localStorage.setItem('ruoth_orders', JSON.stringify(orders));
+                showToast(`Order ${id} marked as ${newStatus}`);
+                loadOrders(); // Refresh UI immediately
+            }
+        }
+
+        function deleteOrder(id) {
+            if (confirm("Delete this order record?")) {
+                let orders = JSON.parse(localStorage.getItem('ruoth_orders')) || [];
+                orders = orders.filter(o => o.id !== id);
+                localStorage.setItem('ruoth_orders', JSON.stringify(orders));
+                loadOrders();
+                showToast("Order entry removed");
+            }
+        }
+
+        // Sync if updated in another tab
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'ruoth_orders') loadOrders();
+            if (e.key === 'ruoth_products') loadInventory();
+        });
+
+        // Stats calculation
+        function updateStats() {
+            const orders = JSON.parse(localStorage.getItem('ruoth_orders')) || [];
+            const products = JSON.parse(localStorage.getItem('ruoth_products')) || [];
+
+            const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
+            const activeOrders = orders.filter(o => o.status === 'Pending' || o.status === 'Processing').length;
+
+            document.getElementById('stat-revenue').innerText = `KES ${totalRevenue.toLocaleString()}`;
+            document.getElementById('stat-orders').innerText = activeOrders;
+            document.getElementById('stat-inventory').innerText = products.length;
+        }
+
+        // Initialize App
+        function initApp() {
+            if (sessionStorage.getItem('isAdmin') === 'true') {
+                showDashboard();
+                loadInventory();
+                loadOrders();
+            }
+        }
+        initApp();
+
+        function deleteProduct(id) {
+            if (confirm("Remove this piece from the archive?")) {
+                let products = JSON.parse(localStorage.getItem('ruoth_products')) || [];
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('ruoth_products', JSON.stringify(products));
+                showToast("Product Removed");
+                loadInventory();
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.opacity = '1';
+            toast.style.bottom = '50px';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.bottom = '30px';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
